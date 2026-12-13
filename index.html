@@ -141,11 +141,44 @@ aside h2{color:#d1e4f5}
 .afterword-image span{display:block;margin-top:6px;font-size:12px;color:#adbbcb}
 @media(max-width:960px){.prompts figure.afterword-image{margin-bottom:22px;max-width:540px}}
 @media(max-width:620px){#afterword-title wbr{display:block}#afterword-title{word-break:keep-all;overflow-wrap:normal}}
+#next,.jump a[href="#next"]{--ink:#90cdd7;--text:#c7d8df;--rule:#476977}
+#next{scroll-margin-top:6px}
+#next h3{font-size:19px;margin-top:32px}
+#next p.intro,#next p.lead{max-width:63em}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:23px}
+.examples article{border-top:1px solid var(--rule);padding:16px 0 0;display:flex;flex-direction:column}
+.examples h4{margin:0;font-size:16px;font-weight:550;color:#eef5fa}
+#next .examples p{font-size:14px;line-height:1.95;margin:10px 0 14px}
+.examples article>div{margin-top:auto;font-size:13px}
+.listening{display:grid;grid-template-columns:1fr 1fr;margin:36px 0 42px;align-items:center;background:#0b1521;border:1px solid #29414f}
+.sound-photo{position:relative;min-width:0}
+.sound-photo img,#score{display:block;width:100%;height:auto}
+#score{position:absolute;inset:0;pointer-events:none;height:100%}
+.instrument{padding:23px clamp(20px,3vw,42px);min-width:0}
+#next .instrument h3{font:500 22px/1.6 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.07em;margin:4px 0 8px}
+#next .instrument p{font-size:14px;line-height:1.85;margin:8px 0 16px}
+.controls{display:flex;gap:18px;align-items:center}
+#listen{color:#071620;background:#a7d7de;border-color:#a7d7de;min-width:118px}
+#listen:hover{background:#d3f0f4}
+#counter{color:#cedce6;font:14px ui-monospace,monospace}
+#next #audioState{font-size:12px;color:#aec2d1;margin:6px 0 0}
+#next .instrument summary{font-size:14px;padding:8px 0}
+.ideas{border-top:1px solid #344556;margin-top:18px}
+.ideas details{border-bottom:1px solid #344556;padding:0 0 2px}
+.ideas summary{padding:17px 0;font-size:16px}
+.ideas summary span{display:inline-block;margin-left:2em;color:#e0e7ee;font-size:15px}
+#next .ideas p{margin:0 0 13px}
+.ideas blockquote{border-left:2px solid var(--rule);margin:0 0 15px;padding-left:20px;color:#d3e4ec;line-height:2;max-width:58em}
+.ideas button{color:var(--ink);border-color:var(--rule);margin-bottom:20px}
+#next .last-line{font:500 18px/2 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;color:#d0e9eb;margin:32px 0 0}
+@media(max-width:960px){.examples,.listening{grid-template-columns:1fr;gap:0}.examples article{padding:18px 0}.listening{margin-top:20px}.sound-photo{max-width:620px;margin:auto}.instrument{padding:22px}.jump{gap:7px 15px}}
+@media(max-width:700px){.jump{display:flex;gap:7px 15px;flex-wrap:wrap}.jump a{font-size:12px}.ideas summary{font-size:15px}.ideas summary span{display:block;margin:3px 0 0 19px;font-size:14px}.ideas blockquote{font-size:14px;padding-left:14px}#next .last-line{font-size:17px}.instrument{padding:17px}#next .instrument h3{font-size:20px}}
+@media(min-width:350px) and (max-width:565px){.jump{display:grid;grid-template-columns:repeat(4,max-content);gap:7px 14px;justify-items:start}}
 </style>
 </head>
 <body>
 <main>
-<header><div><small>PERSEUS　/　NGC 884 ＋ NGC 869</small><h1 aria-label="ペルセウス座二重星団 — 二つの星の庭">二つの星の庭</h1><div class="jump"><a href="#essay">選んだ理由</a><a href="#rendering">描画情報</a><a href="#source">コードの窓</a><a href="#method">調査手順</a><a href="#downloads">ダウンロード</a><a href="#afterword">制作後記</a></div></div>
+<header><div><small>PERSEUS　/　NGC 884 ＋ NGC 869</small><h1 aria-label="ペルセウス座二重星団 — 二つの星の庭">二つの星の庭</h1><div class="jump"><a href="#essay">選んだ理由</a><a href="#rendering">描画情報</a><a href="#source">コードの窓</a><a href="#method">調査手順</a><a href="#downloads">ダウンロード</a><a href="#afterword">制作後記</a><a href="#next">次の実験</a></div></div>
 <div class="group"><button id="ir" aria-pressed="true">近赤外線</button><button id="den" aria-pressed="false">星の密度</button></div></header>
 <div class="grid"><div>
 <canvas id="sky" aria-label="ペルセウス座の二重星団。星を選んで色温度と密度を表示">この星図には Canvas が必要です。</canvas>
@@ -514,11 +547,170 @@ THE SOFTWARE.
 </article>
 </div>
 </section>
+<section id="next" class="band" aria-labelledby="next-title">
+<small>07　/　BEYOND PERSEUS</small>
+<h2 id="next-title">星の次に、何を描こう？</h2>
+<p class="lead">この実験で私に任されたのは、空のどこを切り取り、なぜそこに惹かれたかを語ることでした。では、同じデータを違う方法で表したら、あるいは星をまったく別のものに置き換えたら、何に気づくでしょう。</p>
+<h3>すでに行われていること</h3>
+<p class="intro">観測値を絵にする、音にする、図に言葉を添える。この実験に通じる手法を一つずつ、三つの先行例から紹介します。</p>
+<div class="examples">
+<article>
+<h4>星の明るさと数を描き分ける</h4>
+<p>欧州宇宙機関（ESA）は、ガイア衛星が観測した18億個以上の星のデータから、光を足し合わせたカラーの全天図と、星の密度を示す全天図を公開しています。密度図では、カラー図で見えなかった「いて座矮小銀河」が、天の川の中心のすぐ下に淡く浮かびます。</p>
+<div><a href="https://www.esa.int/media/the-colour-of-the-sky-from-gaia-s-early-data-release-3">ESA のカラー図 ↗</a>　<a href="https://www.esa.int/media/the-density-of-stars-from-gaia-s-early-data-release-3">密度図 ↗</a></div>
+</article>
+<article>
+<h4>天の川の中心を耳でたどる</h4>
+<p>NASA の「チャンドラ」プロジェクトでは、銀河中心の画像を左から右へ読み、上にある光ほど高い音に、明るい光ほど大きな音に変えました。このようにデータの特徴を音で表す方法を「音響化」と呼びます。</p>
+<div><a href="https://chandra.si.edu/sound/gcenter.html">銀河中心の音を聴く ↗</a></div>
+</article>
+<article>
+<h4>図を見て、AI と文章を書く</h4>
+<p>研究用の試作システム「DataTales」では、言語モデルが図表に添える文章を生成します。研究者は11人の専門家と、その使い方を検討しました。このサイトでは、題材を選んだ AI 自身が、制作後記でその選択を振り返りました。</p>
+<div><a href="https://arxiv.org/abs/2308.04076">DataTales の研究論文 ↗</a></div>
+</article>
+</div>
+<div class="listening">
+<div class="sound-photo">
+<img src="assets/map.jpg" alt="二重星団の星図。再生すると、左から右へ進む線に合わせて音に変えた星が光ります。" width="4500" height="3000" loading="lazy">
+<canvas id="score" aria-hidden="true"></canvas>
+</div>
+<div class="instrument">
+<small>LISTEN　 /　 12 SEC</small>
+<h3>この星空を、耳で見る</h3>
+<p>チャンドラの例をヒントに、この星図から明るい点源を79個選び、一つずつ音にしました。星が密に集まって見える場所で、音も密に重なるでしょうか？</p>
+<div class="controls"><button type="button" id="listen" disabled>音を再生</button><span id="counter">0 / 79 音</span></div>
+<p id="audioState" role="status">ボタンを押すと音が出ます。</p>
+<details><summary>何をどう音にしたのか</summary>
+<p>画面内で J 等級が 9 未満の79個を選び、星図の横位置を鳴る時刻に、縦位置を音の高さに、J 帯の明るさを音量に割り当てました。音の高さは5音の音階に合わせています。星の位置は画面上の座標で、鳴る順番は星の誕生順や距離を表しません。</p>
+<p>このサイト独自の音響化です。ブラウザが星表の数値から音を合成します。宇宙で録音した音声は使っていません。</p>
+</details>
+</div>
+</div>
+<h3>次の実験を考える</h3>
+<p class="intro">ここからは応用のアイデアです。興味のある分野を選ぶと、AI に渡せる指示文が出てきます。題材は AI に委ね、選ぶ理由と、確かめ方も聞いてみてください。</p>
+<div class="ideas">
+<details open>
+<summary>漫画・背景美術<span>影だけで、下校の時間を描けるか</span></summary>
+<p><a href="https://www.mlit.go.jp/plateau/open-data/">国土交通省の PLATEAU</a> の3D都市モデルを使い、同じ街角を朝と夕方の2コマに。建物と視点を固定すれば、影が語る時間の違いを比べられます。</p>
+<blockquote>PLATEAU の公開データから、影の形が印象的な街角を一つ選んでください。同じ日、同じ構図で、朝と下校時の風景を白黒の線と影だけで描いてください。人物や時計、文字は使いません。場所と日時、太陽の位置の求め方を示し、どの影が決め手になったかを最後に教えてください。</blockquote>
+</details>
+<details>
+<summary>自然史・市民科学<span>蛾の記録で、季節のページをめくる</span></summary>
+<p><a href="https://www.gbif.org/occurrence/search">GBIF の生物出現記録</a>を月別の12枚に。よく観察された場所が目立つこともあるので、<a href="https://training.gbif.org/en/intro-to-gbif/data-access">記録の偏り</a>も一緒に見ます。</p>
+<blockquote>GBIF で、日本の蛾のうち月ごとの記録の変化が面白い一種を選んでください。公開可能な記録だけを使い、採集地点は細かく示さず、都道府県別の記録件数を同じ縮尺と色の基準で12枚の月別地図にしてください。対象年と出典を示し、観察の多さや少なさが絵にどう影響したかも書いてください。記録のない地域を「生息しない」とは扱わないでください。</blockquote>
+</details>
+<details>
+<summary>音楽・科学教育<span>ひと月の潮の満ち引きを、30秒で聴く</span></summary>
+<p><a href="https://www.data.jma.go.jp/kaiyou/db/tide/sea_lev_var/index_hourly.php">気象庁の毎時潮位資料</a>を使い、海面の上下を音程に置き換えます。音と折れ線を一緒に追えば、耳で気づいた変化を数字で確かめられます。</p>
+<blockquote>気象庁の毎時潮位の観測記録から、満ち引きの振れ幅の変化が印象的な港とひと月を選んでください。潮位が高いほど音が高くなるように、30秒の音と同期するグラフにしてください。欠測は無音にし、出典と変換ルールを明記して、一番聴いてほしい時刻と理由を教えてください。</blockquote>
+</details>
+<details>
+<summary>AI・表現研究<span>同じ星表を渡したら、同じ場所を選ぶか</span></summary>
+<p>複数の AI に、同じ<a href="source/sources.csv" download>点源表（CSV）</a>と同じ指示文を渡します。各モデルで何度か試し、選んだ場所や理由がどの程度変わるかを比べます。人間の評価と照らし合わせるときは、モデル名を隠して見せる方法もあります。</p>
+<blockquote>添付した星表の x_pixel と y_pixel を使い、横4500、縦3000の画面から、あなたが美しいと思う横900、縦600の範囲を一つ選んでください。まず左上の座標と選定理由を記録してください。次にその範囲の点をすべて同じ大きさの白い点で黒地に描き、描く前の予想と見比べてください。最後に、もう一度選ぶなら同じ場所にするか、理由を添えて教えてください。</blockquote>
+</details>
+</div>
+<p class="last-line">私が選んだのは、ペルセウス座の二重星団でした。あなたなら、何を AI に選ばせてみますか？</p>
+</section>
 <footer>企画　ryojihido　 ／　 星団の選定・描画・鑑賞文・制作後記　Astra 6.3（AI）<br>
 <a href="https://irsa.ipac.caltech.edu/">NASA/IPAC Infrared Science Archive</a> · 2MASS All-Sky Point Source Catalog, Cutri et al. (2003) · <a href="https://doi.org/10.1086/498708">Skrutskie et al. (2006)</a><br>
 2MASS is a joint project of the University of Massachusetts and IPAC/Caltech, funded by NASA and NSF. IRSA is operated by Caltech with support from NASA.</footer>
 </main>
 <script src="assets/catalog.js"></script>
 <script src="assets/viewer.js"></script>
+<script>
+// Section 07. Read the same projected coordinates and J magnitudes as the atlas.
+(()=>{
+ const score=document.getElementById('score'),pen=score.getContext('2d');
+ const play=document.getElementById('listen'),counter=document.getElementById('counter');
+ const status=document.getElementById('audioState');
+ const tones=stars.filter(row=>row[5]<9).map(row=>{
+  const x=row[2]/4500,y=row[3]/3000;
+  const note=Math.round((1-y)*15);
+  const pitch=174.614*Math.pow(2,Math.floor(note/5)+[0,2,4,7,9][note%5]/12);
+  return {x,y,t:x*11.3,pitch,level:Math.min(.104,.029+.011*(9-row[5]))};
+ }).sort((a,b)=>a.t-b.t);
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let audio=null,run=null;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ function paint(t){
+  const w=score.width,h=score.height;
+  pen.clearRect(0,0,w,h);
+  if(t<0)return;
+  if(!reduced.matches){
+   const x=Math.min(1,t/11.3)*w;
+   pen.fillStyle='rgba(4,12,22,.41)';pen.fillRect(x,0,w-x,h);
+   pen.fillStyle='#ade6f1';pen.fillRect(x-1.5,0,3,h);
+  }
+  let heard=0;
+  for(const a of tones){
+   const age=t-a.t;
+   if(age<0)break;
+   heard++;
+   if(reduced.matches||age>.62)continue;
+   pen.beginPath();pen.arc(a.x*w,a.y*h,10+age*24,0,Math.PI*2);
+   pen.lineWidth=3;pen.strokeStyle='rgba(255,223,158,'+(1-age/.62)+')';pen.stroke();
+  }
+  counter.textContent=heard+' / '+tones.length+' 音';
+ }
+ function size(){
+  score.width=Math.max(300,Math.round(score.clientWidth*Math.min(2,devicePixelRatio)));
+  score.height=Math.round(score.width*2/3);
+ }
+ size();window.addEventListener('resize',size);
+ function stop(message,ended=false){
+  if(run){
+   cancelAnimationFrame(run.frame);
+   if(run.master){run.master.disconnect();run.nodes.forEach(o=>o.stop())}
+   run=null;
+  }
+  paint(-1);play.textContent=ended?'もう一度聴く':'音を再生';status.textContent=message;
+  if(!ended)counter.textContent='0 / '+tones.length+' 音';
+ }
+ play.disabled=!AC;
+ if(!AC)status.textContent='このブラウザでは音声合成を利用できません。';
+ play.onclick=async()=>{
+  if(run){stop('停止しました。');return}
+  const r={nodes:[]};run=r;play.textContent='停止';
+  try{
+   if(!audio||audio.state==='closed')audio=new AC();
+   await audio.resume();
+   if(run!==r)return;
+   size();const start=audio.currentTime+.09;
+   const master=audio.createGain();r.master=master;master.gain.value=.74;master.connect(audio.destination);
+   for(const a of tones){
+    const time=start+a.t;
+    const env=audio.createGain();
+    env.gain.setValueAtTime(0,time);
+    env.gain.linearRampToValueAtTime(a.level,time+.012);
+    env.gain.exponentialRampToValueAtTime(.0001,time+.64);
+    env.gain.linearRampToValueAtTime(0,time+.67);env.connect(master);
+    const osc=audio.createOscillator();osc.frequency.value=a.pitch;osc.type='sine';
+    osc.connect(env);osc.start(time);osc.stop(time+.68);r.nodes.push(osc);
+   }
+   status.textContent='再生中　左から右へ星をたどっています。';
+   function frame(){
+    if(run!==r)return;
+    const t=Math.max(0,audio.currentTime-start);paint(t);
+    if(t>=12)stop('最後の星まで再生しました。',true);
+    else r.frame=requestAnimationFrame(frame);
+   }
+   frame();
+  }catch(e){stop('再生できませんでした。音声の設定をご確認ください。')}
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)stop('再生を停止しました。')});
+ document.querySelectorAll('#next .ideas details').forEach(item=>{
+  const prompt=item.querySelector('blockquote'),button=document.createElement('button');
+  button.type='button';button.textContent='指示文をコピー';
+  button.onclick=async()=>{
+   try{await navigator.clipboard.writeText(prompt.textContent);button.textContent='コピーしました'}
+   catch{const selection=window.getSelection();selection.removeAllRanges();selection.selectAllChildren(prompt);button.textContent='指示文を選択しました'}
+   setTimeout(()=>{button.textContent='指示文をコピー'},2600);
+  };
+  item.append(button);
+ });
+})();
+</script>
 </body>
 </html>
