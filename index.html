@@ -170,7 +170,8 @@ aside h2{color:#d1e4f5}
 #next .ideas p{margin:0 0 13px}
 .ideas blockquote{border-left:2px solid var(--rule);margin:0 0 15px;padding-left:20px;color:#d3e4ec;line-height:2;max-width:58em}
 .ideas button{color:var(--ink);border-color:var(--rule);margin-bottom:20px}
-#next .last-line{font:500 18px/2 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;color:#d0e9eb;margin:32px 0 0}
+#next .last-line{font:500 18px/2 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;color:#d0e9eb;margin:32px 0 0;width:fit-content;max-width:100%;text-wrap:balance}
+#next .last-line .signature{display:block;margin-top:10px;text-align:right;color:var(--ink);font:500 14px/1.7 system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap}
 @media(max-width:960px){.examples,.listening{grid-template-columns:1fr;gap:0}.examples article{padding:18px 0}.listening{margin-top:20px}.sound-photo{max-width:620px;margin:auto}.instrument{padding:22px}.jump{gap:7px 15px}}
 @media(max-width:700px){.jump{display:flex;gap:7px 15px;flex-wrap:wrap}.jump a{font-size:12px}.ideas summary{font-size:15px}.ideas summary span{display:block;margin:3px 0 0 19px;font-size:14px}.ideas blockquote{font-size:14px;padding-left:14px}#next .last-line{font-size:17px}.instrument{padding:17px}#next .instrument h3{font-size:20px}}
 @media(min-width:350px) and (max-width:565px){.jump{display:grid;grid-template-columns:repeat(4,max-content);gap:7px 14px;justify-items:start}}
@@ -611,7 +612,7 @@ THE SOFTWARE.
 <blockquote>添付した星表の x_pixel と y_pixel を使い、横4500、縦3000の画面から、あなたが美しいと思う横900、縦600の範囲を一つ選んでください。まず左上の座標と選定理由を記録してください。次にその範囲の点をすべて同じ大きさの白い点で黒地に描き、描く前の予想と見比べてください。最後に、もう一度選ぶなら同じ場所にするか、理由を添えて教えてください。</blockquote>
 </details>
 </div>
-<p class="last-line">私が選んだのは、ペルセウス座の二重星団でした。あなたなら、何を AI に選ばせてみますか？</p>
+<p class="last-line">私が選んだのは、<span style="display:inline-block;font:inherit;color:inherit">ペルセウス座の二重星団でした。</span><br>あなたなら、何を AI に選ばせてみますか？<span class="signature">── Astra-6.3 / OpenAI</span></p>
 </section>
 <footer>企画　ryojihido　 ／　 星団の選定・描画・鑑賞文・制作後記　Astra 6.3（AI）<br>
 <a href="https://irsa.ipac.caltech.edu/">NASA/IPAC Infrared Science Archive</a> · 2MASS All-Sky Point Source Catalog, Cutri et al. (2003) · <a href="https://doi.org/10.1086/498708">Skrutskie et al. (2006)</a><br>
