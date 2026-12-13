@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ペルセウス座二重星団 — 二つの星の庭</title>
+<meta name="description" content="2MASS の近赤外線観測から、13,119 個の点源を C++ で描いた星図。星を選んで色温度や星の密度を調べられます。コードと星表付き。">
+<meta name="theme-color" content="#070c14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ペルセウス座二重星団 — 二つの星の庭">
+<meta property="og:description" content="星をひとつ、選んでみてください。近赤外線の観測データと C++ から生まれた星図。">
+<meta property="og:image" content="https://ryojihido.github.io/perseus/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{background:#070c14;color:#edf2f8;margin:0;font:15px/1.8 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1380px);margin:auto;padding:32px 0}header,.row,nav,.bar,.group{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:22px}h1,h2{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-weight:500;letter-spacing:.1em;margin:0;line-height:1.48}h1{font-size:clamp(28px,3vw,43px)}h2{font-size:24px}
+small,.eyebrow,#zoom{font:12px/1.8 ui-monospace,monospace;color:#e3c28d;letter-spacing:.15em}a{color:#b1d9ef;text-underline-offset:4px}a:hover{color:white}button,.btn{color:#dce8f3;background:transparent;border:1px solid #354458;cursor:pointer;font:inherit;font-size:14px;line-height:1.6;padding:8px 16px;border-radius:5px;text-decoration:none}
+button:hover,.btn:hover{background:#182535}button[aria-pressed=true]{color:#0a1722;background:#c0e0f0;border-color:#c0e0f0}button:focus-visible,a:focus-visible{outline:2px solid #f1c975;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(302px,24vw,342px);gap:clamp(20px,2.5vw,42px)}
+#sky{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;cursor:crosshair;background:#030811;outline:1px solid #273747}
+.bar,span,footer,.muted{color:#a4b5c7;font-size:13px}.bar{margin-top:13px}.group{gap:6px}.bar button{min-width:40px;padding:6px 9px}#zoom{color:#b2c5d9}#heat{display:none}
+i{display:inline-block;background:linear-gradient(90deg,#07122a,#14669a,#42c3bd,#ffca6e,#fffde4);width:90px;height:8px;margin:0 5px}
+aside{border-top:1px solid #465368;padding:16px 0 0;display:flex;flex-direction:column;gap:16px}aside h2{font-size:21px;letter-spacing:.04em}aside p{margin:5px 0;font-size:14px;color:#b6c6d4}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav button{padding:9px 0}nav button:last-child{grid-column:span 2;color:#f6ca90}
+#readings{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #2b3949;gap:16px 8px;padding:20px 0}#readings span{display:block;font-size:12px}b{font:500 clamp(17px,1.5vw,22px)/1.65 system-ui;display:block}#share{width:100%}#notice{display:none;font-size:13px;line-break:anywhere;user-select:all}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:38px;border-top:1px solid #2b3949;padding:32px 0 22px}.lower p{color:#bdcbd9;font-size:14px;max-width:40em}.lower h2{margin-bottom:14px}.lower .group{justify-content:flex-start}
+summary{cursor:pointer;padding:13px 0;color:#bbddf7}pre{background:#02070e;padding:16px;overflow:auto;max-height:60vh;color:#d3e5ef;font:13px/1.7 ui-monospace,monospace}
+footer{border-top:1px solid #2b3949;margin-top:18px;padding:20px 0}footer a{color:inherit}
+@media(max-width:960px){.grid{display:block}aside{margin-top:20px}#readings{grid-template-columns:repeat(4,1fr)}nav{display:flex}nav button{flex:1}.lower{display:block}.lower article+article{margin-top:34px}}
+@media(max-width:620px){main{padding:16px 0;width:91%}header{margin-bottom:14px;gap:13px}small,.eyebrow{font-size:11px}#sky{margin-left:-4.9%;width:109.8%}#readings{grid-template-columns:1fr 1fr;padding:13px 0;gap:10px}aside{gap:12px;margin-top:14px;padding-top:12px}nav button{font-size:13px}.bar{margin-top:8px}.bar,#zoom{font-size:11px}.bar button{padding:7px;min-width:35px}#tip{max-width:44%}#heat{width:100%}h2{font-size:21px}.lower{margin-top:22px;padding-top:20px}.group{gap:5px}button,.btn{padding:8px 12px;font-size:13px}}
+[hidden]{display:none!important}
+html{scroll-padding-top:14px}
+.lower,.lab,.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.band{border-top:1px solid #283749;padding:32px 0}
+.band p,.lower p{color:#c2cedd;line-height:2.05;font-size:15px;max-width:54em}
+.band p.muted{font-size:13px;color:#94a7bd}
+#essay p{max-width:38em}
+h3{font-size:17px;letter-spacing:.04em;font-weight:550;margin:22px 0 0}
+.band h2,.lower h2{margin-top:5px}
+.band .group{justify-content:flex-start}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0;font-size:14px}
+dd,dt{border-bottom:1px solid #273343;margin:0;padding:6px 0}
+dd{text-align:right}dt{color:#a8bed1}
+.lab,.notes{display:grid;gap:4%}
+.lab{gap:0;background:#0b1421;border:1px solid #26384d;margin-top:16px}
+#frame{background:#030811;display:flex;align-items:center}
+#frame img{width:100%;height:auto;vertical-align:middle}
+#snippet{padding:20px;min-width:0;align-self:center}
+#snippet h3{margin:0}#snippet p{font-size:14px;line-height:1.8;margin:6px 0 12px}
+#snippet pre{font-size:12px;padding:10px 14px;margin:6px 0 0;max-height:215px}
+code{tab-size:2}code em{color:#e7aa74;font-style:normal}code strong{color:#83d4ee;font-weight:500}code .comment{font-size:inherit;color:#95afa7}
+pre.legal{white-space:pre-wrap}
+#source details,#downloads details{margin-top:10px}
+.jump{display:flex;gap:18px;margin-top:5px;flex-wrap:wrap}
+.jump a{font-size:14px;text-decoration:none}
+@media(max-width:960px){.lab,.notes{grid-template-columns:minmax(0,1fr);gap:0}.lower{display:block}#frame{justify-content:center}#frame img{max-width:650px}}
+@media(max-width:620px){.jump{gap:14px}.jump a{font-size:12px}header .group{width:100%}#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#steps button{padding:9px 0;font-size:12px}#snippet{padding:12px}#snippet pre{font-size:11px}dl{font-size:12px}dt,dd{max-width:48vw}.band p,.lower p{font-size:14px}.band{padding:24px 0}.band h2,.lower h2{font-size:20px}.band{overflow-wrap:anywhere}}
+#snippet pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:255px}
+#source>p,#downloads>p{max-width:64em}
+#cpp code{white-space:pre}
+#source, #essay, #method, #downloads{scroll-margin-top:6px}
+
+/* Match each section to its entry in the contents. */
+:root{
+ --amber:#e9bf91;--sky:#a2c9ee;--jade:#95d3bf;--lilac:#c5b5e6;--rose:#e5abb6;
+}
+#essay>article:first-child,.jump a[href="#essay"]{--ink:var(--amber);--text:#dfd5ca;--rule:#755f4a}
+#rendering,.jump a[href="#rendering"]{--ink:var(--sky);--text:#c9d9e8;--rule:#4a6684}
+#source,.jump a[href="#source"]{--ink:var(--jade);--text:#c7dcd7;--rule:#3f6c62}
+#method,.jump a[href="#method"]{--ink:var(--lilac);--text:#d6cfe2;--rule:#63587a}
+#downloads,.jump a[href="#downloads"]{--ink:var(--rose);--text:#e1d0d6;--rule:#79545f}
+.jump{gap:8px 21px;margin-top:9px}
+.jump a{color:var(--ink);border-bottom:1px solid var(--rule);padding:0 0 2px}
+.jump a:hover{color:white;border-color:var(--ink)}
+header small,aside .eyebrow{color:var(--sky)}
+aside h2{color:#d1e4f5}
+#readings b{color:#cae1f6}
+.caption{display:grid;grid-template-columns:0.86fr 1.7fr;gap:4%;align-items:start;margin:26px 0 36px;padding:22px 0;border-block:1px solid #324354;font-size:14px;line-height:1.95;color:#c4d1df}
+.caption p{margin:0}.caption p+p{margin-top:.6em}
+.caption>div:first-child{border-left:2px solid #8bacc7;padding-left:18px}
+.caption strong{color:#c1ddf3;font-weight:600}
+.caption>div:first-child strong{font-weight:500;display:block;font-size:16px;line-height:1.7;margin-bottom:6px;text-wrap:pretty}
+.caption>div:first-child p{font-size:13px;color:#b6c6d4}
+.caption a{color:var(--sky)}
+.lower{border:0;padding:0 0 38px;margin:0}
+.lower article,.band{position:relative;padding-top:23px}
+.band{border-top:1px solid #283443;padding-block:30px 38px}
+.lower article:before,.band:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:58px;background:var(--ink)}
+.lower h2,.lower small,.lower summary,.lower a,.band h2,.band small,.band summary,.band h3,.band a,#compare,#copycode{color:var(--ink)}
+.lower p,.band p,#snippet p,#rendering dd{color:var(--text)}
+.lower em{font-style:normal;color:var(--ink)}
+#rendering dt{color:#a3bed7}
+.band h3{font-weight:500}
+#compare,#copycode,.band .btn,#steps button{border-color:var(--rule);color:var(--ink)}
+#steps button[aria-pressed=true]{background:var(--jade);color:#09211e;border-color:var(--jade)}
+.lower a:hover,.band a:hover,.band summary:hover,.lower summary:hover,#compare:hover,#copycode:hover{color:white}
+.lab{border-color:#304b49}
+#snippet small{color:#a2cdbf}
+@media(max-width:960px){
+ .caption{display:block;padding:18px 0;margin:24px 0 32px}
+ .caption>div:first-child{margin-bottom:13px;padding-left:14px}
+ .lower article+article{border-top:1px solid #283443}
+}
+@media(max-width:620px){
+ .jump{gap:6px 12px}.jump a{font-size:12px}
+ .caption{font-size:14px;margin:20px 0 28px}
+ .caption>div:first-child strong{font-size:15px}
+ .lower article,.band{padding-top:21px}
+ .band{padding-bottom:26px}
+}
+@media(max-width:380px){.jump{gap:6px 9px}.jump a{font-size:11.5px}}
+@media(max-width:620px){header>.group button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>PERSEUS　/　NGC 884 ＋ NGC 869</small><h1 aria-label="ペルセウス座二重星団 — 二つの星の庭">二つの星の庭</h1><div class="jump"><a href="#essay">選んだ理由</a><a href="#rendering">描画情報</a><a href="#source">コードの窓</a><a href="#method">調査手順</a><a href="#downloads">ダウンロード</a></div></div>
+<div class="group"><button id="ir" aria-pressed="true">近赤外線</button><button id="den" aria-pressed="false">星の密度</button></div></header>
+<div class="grid"><div>
+<canvas id="sky" aria-label="ペルセウス座の二重星団。星を選んで色温度と密度を表示">この星図には Canvas が必要です。</canvas>
+<noscript>星図を操作するには JavaScript を有効にしてください。</noscript>
+<div class="bar"><div id="tip">星を選んで観測値を表示</div><div id="heat">0<i></i>4.1 個 / 平方分　J &lt; 13.5</div>
+<div class="group"><div id="zoom"></div><button id="minus" aria-label="縮小">−</button><button id="reset">全体</button><button id="plus" aria-label="拡大">＋</button></div></div>
+</div>
+<aside>
+<div><div class="eyebrow">2MASS　/　J · H · Ks</div><h2>ペルセウス座二重星団</h2>
+<p>近赤外線の観測値から描いた疑似カラーの星図です。気になる星をタップするか、下のボタンで見どころへ移動できます。</p></div>
+<nav aria-label="見どころ"><button id="chi">左上　χ Per</button><button id="h">右下　h Per</button><button id="red">橙色の星</button></nav>
+<section id="readings" aria-live="polite"></section>
+<div><button id="share">この眺めのリンクをコピー</button><p id="notice" role="status"></p></div>
+<div class="muted">＋ と − で拡大・縮小、ドラッグで移動。<br>「全体」で最初の位置に戻ります。</div>
+</aside></div>
+<section class="caption" aria-label="星図の制作方法">
+<div><strong>この星空は、観測データから C++ で描きました。</strong><p>写真素材、SVG、画像生成AIは一切使用していません。</p></div>
+<div><p><a href="https://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/faq.html">IRSA の公開値</a>を使い、近赤外線の3帯域（J・H・Ks）の等級を放射フラックス密度に換算しました。そこからプランクの放射法則を用いて、星ごとの色温度を推定しています。星間減光を補正していないため、<strong>色温度は見かけの値</strong>です。</p>
+<p>星の位置から局所的な分布密度を計算し、光のにじみや回折による光の筋もプロシージャルに生成しました。近赤外線の違いを目で楽しめるよう、色と光の広がりを強調した疑似カラー表現です。</p></div>
+</section>
+<div id="essay" class="lower">
+<article><small>01　/　ASTRA 6.3　·　AI による鑑賞文</small>
+<h2>なぜ、ここを美しいと思ったのか</h2>
+<p>私が好きなのは、この二つの星団の、対称になりきらない美しさです。</p>
+<p>私が最初に目を留めたのは、左上の大きな橙色の星です。ところが<em>「星の密度」</em>に切り替えると、光の集まりの中心はそこから少し右にずれます。右下の星団には、もっと密な山が現れます。</p>
+<p>同じ星空を見ているのに、いちばん明るい星を探すときと、いちばん星の多い場所を探すときで、目が止まるところが違うんです。</p>
+<p>二つの星団の間にも、少し下に離れたところにも、橙色の星があります。私が絵として配置するなら、つい間隔をそろえたくなったかもしれません。けれど、あの一つが下に外れているから、視線が二つの星団の間をまっすぐ往復するだけで終わらない。</p>
+<p>この構図を作るために、星を一つも動かす必要がありませんでした。</p>
+<button id="compare">星図で密度を見比べる ↑</button>
+</article>
+<article id="rendering"><small>02　/　RENDERING</small><h2>この一枚を作った数字</h2>
+<p>約7,000光年先に並ぶ二つの散開星団。<a href="https://science.nasa.gov/image-detail/double-cluster-in-perseus/">NASA の解説</a>によると、ともに約1,300万歳で、同じ星形成領域で生まれた可能性があります。</p>
+<dl><dt>入力</dt><dd>2MASS 全天点源カタログ</dd>
+<dt>取得 → 条件に合う点源</dt><dd>62,146 → 39,187 個</dd>
+<dt>画面内の点源</dt><dd>13,119 個</dd>
+<dt>見かけの色温度の中央値</dt><dd>約 3,985 K</dd>
+<dt>近赤外線の代表波長</dt><dd>J　1.235 µm<br>H　1.662 µm<br>Ks　2.159 µm</dd>
+<dt>画角</dt><dd>65′ × 43.33′</dd>
+<dt>描画</dt><dd>C++17　／　4,500 × 3,000 px</dd></dl>
+<p>短い波長の光が強い星は青く、長い波長の光が強い星は橙色に描きました。背景の青い光は星の密集度と光量を表しています。</p>
+<details><summary>推定値と測光品質について</summary>
+<p>星から届く光は、途中にある塵の影響で赤みを帯びることがあります。そのため、表示した色温度をそのまま星の表面温度として読むことはできません。品質記号は J・H・Ks の順で、A が最も良好です。特に D や E を含む値には大きな不確かさがあります。</p>
+<p>密度には手前や背景の星も含みます。明るい星の近くや混雑した場所では、カタログに載らない星もあります。星団への所属や、空間の奥行きを考慮した密度は求めていません。</p></details>
+</article></div>
+<section id="source" class="band">
+<small>03　/　CODE VIEWER</small><h2>白い点が星空になるまで</h2>
+<p>左上の星団の一部を拡大しました。番号を押すと、同じ場所の絵と、その変化を作る C++ の一節が一緒に切り替わります。</p>
+<div id="steps" class="group" aria-label="描画の段階"><button aria-pressed="true">01　位置</button><button aria-pressed="false">02　色</button><button aria-pressed="false">03　密度</button><button aria-pressed="false">04　光条</button></div>
+<div class="lab">
+<div id="frame"><img src="assets/stage1.jpg" alt="星の位置を紙の上に写す" width="1080" height="720"><img src="assets/stage2.jpg" alt="同じ点に、色と明るさを渡す" width="1080" height="720" hidden><img src="assets/stage3.jpg" alt="小さな光を足し合わせる" width="1080" height="720" hidden><img src="assets/stage4.jpg" alt="明るい星から光を伸ばす" width="1080" height="720" hidden></div>
+<div id="snippet" aria-live="polite"><div><h3>星の位置を紙の上に写す</h3><p>星表にある空の住所は、赤経と赤緯という二つの角度です。球面上の位置を平らな画面の横と縦に変換し、全体を19°回しました。まずはすべての星を同じ白い点にします。</p><small>Perseus.cpp　77–82 行</small><pre tabindex="0"><code>  <strong>double</strong> ra=stod(c[<em>0</em>]),dec=stod(c[<em>1</em>]);
+  <strong>double</strong> a=(ra-ra0)*rad,d=dec*rad;
+  <strong>double</strong> z=sin(dec0)*sin(d)+cos(dec0)*cos(d)*cos(a);
+  <strong>double</strong> west=-cos(d)*sin(a)/z*<em>60</em>/rad;
+  <strong>double</strong> south=(sin(dec0)*cos(d)*cos(a)-cos(dec0)*sin(d))/z*<em>60</em>/rad;
+  <strong>double</strong> x=cos(roll)*west-sin(roll)*south,y=sin(roll)*west+cos(roll)*south;</code></pre></div><div hidden><h3>同じ点に、色と明るさを渡す</h3><p>3つの波長の明るさから見かけの色温度を計算します。コード中の T が温度です。温度に合わせて青から橙の間で色を選ぶと、左寄りの一つが浮かび上がります。</p><small>Perseus.cpp　58–66 行</small><pre tabindex="0"><code><strong>RGB</strong> palette(<strong>double</strong> T,Bands m){
+ <strong>double</strong> v=clamp(<em>4600.</em>/T-.<em>15</em>,.<em>0</em>,<em>3.</em>);
+ <strong>double</strong> stops[]={<em>0</em>,.<em>68</em>,<em>1.04</em>,<em>1.34</em>,<em>1.67</em>,<em>2.1</em>,<em>3.</em>};
+ <strong>RGB</strong> c[]={{.<em>125</em>,.<em>44</em>,<em>1.6</em>},{.<em>23</em>,.<em>66</em>,<em>1.55</em>},{.<em>63</em>,.<em>85</em>,<em>1.3</em>},{<em>1.08</em>,.<em>83</em>,.<em>58</em>},{<em>1.48</em>,.<em>48</em>,.<em>105</em>},{<em>1.64</em>,.<em>178</em>,.<em>045</em>},{<em>1.6</em>,.<em>069</em>,.<em>04</em>}};
+ <strong>int</strong> k=<em>1</em>;
+ <strong>while</strong>(k&lt;<em>6</em> &amp;&amp; v&gt;stops[k])k++;
+ <strong>RGB</strong> a=mix(c[k-<em>1</em>],c[k],(v-stops[k-<em>1</em>])/(stops[k]-stops[k-<em>1</em>]));
+ a.g*=clamp(pow(<em>10.</em>,.<em>32</em>*(.<em>41</em>*m[<em>0</em>]+.<em>59</em>*m[<em>2</em>]-m[<em>1</em>]-.<em>075</em>)),.<em>78</em>,<em>1.23</em>);
+ <strong>return</strong> a;</code></pre></div><div hidden><h3>小さな光を足し合わせる</h3><p>星の周りに、外側ほど薄くなる光を置きます。コード中の k が、距離に応じた重みです。星が多い場所では光が重なり、橙色の星の右に青い広がりが現れます。</p><small>Perseus.cpp　101–106 行</small><pre tabindex="0"><code>  <strong>double</strong> rr=.<em>01</em>*(sq(i-x0)+sq(j-y0));
+  <strong>double</strong> k=norm*exp(-rr/(<em>2</em>*sigma*sigma));
+  <strong>auto</strong> &amp;f=field[j][i];
+  f.all+=k;
+  <strong>if</strong>(s.J&lt;<em>13.5</em>)f.bright+=k;
+  f.glow+=s.color*(k*min(<em>26.</em>,pow(<em>10.</em>,.<em>205</em>*(<em>12.</em>-s.mag))));</code></pre></div><div hidden><h3>明るい星から光を伸ばす</h3><p>最後に光のにじみと光条を加えます。コード中の off は光の筋からの距離です。3本の直線に沿って光を足すと、星から6方向に光が伸びます。</p><small>Perseus.cpp　139–147 行</small><pre tabindex="0"><code>  <strong>if</strong>(L&gt;<em>20</em> &amp;&amp; r&gt;<em>2</em>){
+   <strong>double</strong> xx=dx*.<em>985585</em>+dy*.<em>169182</em>,yy=dy*.<em>985585</em>-dx*.<em>169182</em>;
+   <strong>double</strong> off=min(abs(xx),abs(.<em>5</em>*abs(xx)-.<em>8660254</em>*abs(yy)));
+   <strong>double</strong> w=.<em>79</em>+.<em>002</em>*r;
+   <strong>if</strong>(off&lt;<em>6</em>*w){
+    <strong>double</strong> amp=.<em>019</em>*L*taper*exp(-r/(<em>5</em>+.<em>64</em>*p*p))/(<em>1</em>+u/<em>430</em>);
+    <strong>double</strong> line=exp(-.<em>5</em>*sq(off/w))+.<em>1</em>*exp(-.<em>08</em>*sq(off/w));
+    <strong>auto</strong> ray=[&amp;](<strong>double</strong> period){<strong>return</strong> <strong>float</strong>(amp*line*(.<em>67</em>+.<em>23</em>*cos(r/period)+.<em>1</em>*cos(r*<em>2.73</em>/period)));};
+    value+=<strong>RGB</strong>{c.r*ray(<em>2.65</em>),c.g*ray(<em>2.04</em>),c.b*ray(<em>1.53</em>)};</code></pre></div></div>
+</div>
+<p class="muted">比較用の3枚は C++ で工程を簡略化して描いたものです。4枚目は完成画像の同じ範囲です。各ボタンで計算済みの画像を表示します。</p>
+<details id="cpp"><summary>Perseus.cpp の全文を読む</summary><button id="copycode">全文をコピー</button><pre tabindex="0"><code><span class="comment">// C++17. Build and run in the same folder as 2mass.csv.</span>
+<span class="comment">// g++ -std=c++17 -O3 Perseus.cpp -o perseus &amp;&amp; ./perseus</span>
+<span class="comment">// convert DoubleCluster.ppm DoubleCluster.png</span>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;cmath&gt;
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;vector&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+constexpr <strong>double</strong> pi=<em>3.141592653589793</em>, rad=pi/<em>180</em>;
+constexpr <strong>int</strong> W=<em>4500</em>,H=<em>3000</em>;
+constexpr <strong>double</strong> scale=W/<em>65.</em>, roll=<em>19</em>*rad, dec0=<em>57.14</em>*rad, ra0=<em>35.125</em>;
+<strong>double</strong> sq(<strong>double</strong> x){<strong>return</strong> x*x;}
+<strong>double</strong> sat(<strong>double</strong> x){<strong>return</strong> clamp(x,<em>0.</em>,<em>1.</em>);}
+struct <strong>RGB</strong> {
+ <strong>float</strong> r=<em>0</em>,g=<em>0</em>,b=<em>0</em>;
+ <strong>RGB</strong> operator*(<strong>float</strong> s)<strong>const</strong>{<strong>return</strong> {r*s,g*s,b*s};}
+ <strong>RGB</strong> operator+(<strong>RGB</strong> a)<strong>const</strong>{<strong>return</strong> {r+a.r,g+a.g,b+a.b};}
+ <strong>void</strong> operator+=(<strong>RGB</strong> a){*this=*this+a;}
+};
+<strong>RGB</strong> mix(<strong>RGB</strong> a,<strong>RGB</strong> b,<strong>float</strong> q){<strong>return</strong> a*(<em>1</em>-q)+b*q;}
+<strong>RGB</strong> pixels[H][W];
+using Bands=array&lt;<strong>double</strong>,<em>3</em>&gt;;
+<strong>const</strong> Bands lambda={<em>1.235</em>,<em>1.662</em>,<em>2.159</em>}, zeroJy={<em>1594.</em>,<em>1024.</em>,<em>666.7</em>};
+<span class="comment">// Fit the *apparent* color temperature from a scaled Planck spectrum B_nu.</span>
+<span class="comment">// The unknown angular size cancels by removing the mean log flux offset.</span>
+<strong>double</strong> temperature(Bands mag,Bands err){
+ Bands l,w;
+ <strong>for</strong>(<strong>int</strong> i=<em>0</em>;i&lt;<em>3</em>;i++){
+  l[i]=log(zeroJy[i])-.<em>4</em>*log(<em>10.</em>)*mag[i];
+  w[i]=<em>1</em>/(sq(err[i])+sq(.<em>04</em>));
+ }
+ <strong>auto</strong> loss=[&amp;](<strong>double</strong> T){
+  <strong>double</strong> s=<em>0</em>,a=<em>0</em>,b=<em>0</em>;
+  <strong>for</strong>(<strong>int</strong> i=<em>0</em>;i&lt;<em>3</em>;i++){
+   <strong>double</strong> d=l[i]+<em>3</em>*log(lambda[i])+log(expm1(<em>14387.77</em>/(lambda[i]*T)));
+   s+=w[i];a+=w[i]*d;b+=w[i]*d*d;
+  }
+  <strong>return</strong> b-a*a/s;
+ };
+ <strong>double</strong> lo=<em>1000</em>,hi=<em>40000</em>;
+ <strong>for</strong>(<strong>int</strong> k=<em>0</em>;k&lt;<em>32</em>;k++){
+  <strong>double</strong> a=(lo*<em>2</em>+hi)/<em>3</em>,b=(lo+hi*<em>2</em>)/<em>3</em>;
+  <strong>if</strong>(loss(a)&lt;loss(b))hi=b;else lo=a;
+ }
+ <strong>return</strong> (hi+lo)*.<em>5</em>;
+}
+struct Star{
+ <strong>double</strong> ra,dec,x,y,T,J,K,mag;
+ string qual;
+ <strong>RGB</strong> color;
+};
+<span class="comment">// Temperature-stretched false color. Short J is blue and long Ks is red.</span>
+<span class="comment">// Keep a contribution from the observed H-band departure from the continuum.</span>
+<strong>RGB</strong> palette(<strong>double</strong> T,Bands m){
+ <strong>double</strong> v=clamp(<em>4600.</em>/T-.<em>15</em>,.<em>0</em>,<em>3.</em>);
+ <strong>double</strong> stops[]={<em>0</em>,.<em>68</em>,<em>1.04</em>,<em>1.34</em>,<em>1.67</em>,<em>2.1</em>,<em>3.</em>};
+ <strong>RGB</strong> c[]={{.<em>125</em>,.<em>44</em>,<em>1.6</em>},{.<em>23</em>,.<em>66</em>,<em>1.55</em>},{.<em>63</em>,.<em>85</em>,<em>1.3</em>},{<em>1.08</em>,.<em>83</em>,.<em>58</em>},{<em>1.48</em>,.<em>48</em>,.<em>105</em>},{<em>1.64</em>,.<em>178</em>,.<em>045</em>},{<em>1.6</em>,.<em>069</em>,.<em>04</em>}};
+ <strong>int</strong> k=<em>1</em>;
+ <strong>while</strong>(k&lt;<em>6</em> &amp;&amp; v&gt;stops[k])k++;
+ <strong>RGB</strong> a=mix(c[k-<em>1</em>],c[k],(v-stops[k-<em>1</em>])/(stops[k]-stops[k-<em>1</em>]));
+ a.g*=clamp(pow(<em>10.</em>,.<em>32</em>*(.<em>41</em>*m[<em>0</em>]+.<em>59</em>*m[<em>2</em>]-m[<em>1</em>]-.<em>075</em>)),.<em>78</em>,<em>1.23</em>);
+ <strong>return</strong> a;
+}
+vector&lt;Star&gt; catalog(){
+ ifstream f(&quot;<em>2</em>mass.csv&quot;);string s;
+ <strong>if</strong>(!getline(f,s))throw runtime_error(&quot;Missing <em>2</em>mass.csv&quot;);
+ vector&lt;Star&gt; list;
+ <strong>while</strong>(getline(f,s)){
+  <strong>if</strong>(!s.empty()&amp;&amp;s.back()==&#x27;\r&#x27;)s.pop_back();
+  istringstream row(s);string c[<em>10</em>];
+  <strong>for</strong>(<strong>auto</strong> &amp;v:c)getline(row,v,&#x27;,&#x27;);
+  <strong>if</strong>(c[<em>9</em>]!=&quot;<em>000</em>&quot; || c[<em>8</em>].size()!=<em>3</em> || c[<em>8</em>].find_first_not_of(&quot;ABCDE&quot;)!=string::npos)continue;
+  <strong>double</strong> ra=stod(c[<em>0</em>]),dec=stod(c[<em>1</em>]);
+  <strong>double</strong> a=(ra-ra0)*rad,d=dec*rad;
+  <strong>double</strong> z=sin(dec0)*sin(d)+cos(dec0)*cos(d)*cos(a);
+  <strong>double</strong> west=-cos(d)*sin(a)/z*<em>60</em>/rad;
+  <strong>double</strong> south=(sin(dec0)*cos(d)*cos(a)-cos(dec0)*sin(d))/z*<em>60</em>/rad;
+  <strong>double</strong> x=cos(roll)*west-sin(roll)*south,y=sin(roll)*west+cos(roll)*south;
+  Bands m,err;
+  <strong>for</strong>(<strong>int</strong> i=<em>0</em>;i&lt;<em>3</em>;i++){
+   m[i]=stod(c[<em>2</em>+i]);err[i]=c[<em>5</em>+i].empty()?.<em>3</em>:stod(c[<em>5</em>+i]);
+  }
+  <strong>double</strong> T=temperature(m,err);
+  list.push_back({ra,dec,x,y,T,m[<em>0</em>],m[<em>2</em>],.<em>22</em>*m[<em>0</em>]+.<em>31</em>*m[<em>1</em>]+.<em>47</em>*m[<em>2</em>],c[<em>8</em>],palette(T,m)});
+ }
+ <strong>return</strong> list;
+}
+<span class="comment">// Two projected source-density maps (per square arcminute), Gaussian KDE.</span>
+constexpr <strong>int</strong> D=<em>800</em>;
+struct Field{<strong>float</strong> all=<em>0</em>,bright=<em>0</em>;<strong>RGB</strong> glow;};
+Field field[D][D];
+<strong>void</strong> deposit(<strong>const</strong> Star &amp;s){
+ <strong>double</strong> x0=s.x*<em>10</em>+D/<em>2</em>,y0=s.y*<em>10</em>+D/<em>2</em>;
+ <strong>double</strong> sigma=<em>1.22</em>, norm=<em>1</em>/(<em>2</em>*pi*sigma*sigma);
+ <strong>for</strong>(<strong>int</strong> j=max(<em>0</em>,<strong>int</strong>(y0)-<em>46</em>);j&lt;=min(D-<em>1</em>,<strong>int</strong>(y0)+<em>46</em>);j++)
+ <strong>for</strong>(<strong>int</strong> i=max(<em>0</em>,<strong>int</strong>(x0)-<em>46</em>);i&lt;=min(D-<em>1</em>,<strong>int</strong>(x0)+<em>46</em>);i++){
+  <strong>double</strong> rr=.<em>01</em>*(sq(i-x0)+sq(j-y0));
+  <strong>double</strong> k=norm*exp(-rr/(<em>2</em>*sigma*sigma));
+  <strong>auto</strong> &amp;f=field[j][i];
+  f.all+=k;
+  <strong>if</strong>(s.J&lt;<em>13.5</em>)f.bright+=k;
+  f.glow+=s.color*(k*min(<em>26.</em>,pow(<em>10.</em>,.<em>205</em>*(<em>12.</em>-s.mag))));
+ }
+}
+template&lt;class Func&gt; <strong>auto</strong> sample(<strong>double</strong> x,<strong>double</strong> y,Func read){
+ <strong>double</strong> a=x*<em>10</em>+D/<em>2</em>,b=y*<em>10</em>+D/<em>2</em>;
+ <strong>int</strong> i=<strong>int</strong>(a),j=<strong>int</strong>(b);a-=i;b-=j;
+ <strong>return</strong> (read(field[j][i])*(<em>1</em>-a)+read(field[j][i+<em>1</em>])*a)*(<em>1</em>-b)+
+        (read(field[j+<em>1</em>][i])*(<em>1</em>-a)+read(field[j+<em>1</em>][i+<em>1</em>])*a)*b;
+}
+<strong>RGB</strong> background(Field f){
+ <strong>return</strong> <strong>RGB</strong>{.<em>00029</em>,.<em>00068</em>,.<em>00188</em>}+<strong>RGB</strong>{.<em>00015</em>,.<em>00015</em>,.<em>00024</em>}*f.all+
+        <strong>RGB</strong>{.<em>0019</em>,.<em>0046</em>,.<em>0117</em>}*pow(f.bright,<em>1.98</em>)+f.glow*.<em>00165</em>;
+}
+<span class="comment">// Stylized point spread function with a compact core, Moffat wings,</span>
+<span class="comment">// scattered light and three pairs of chromatic diffraction rays.</span>
+<strong>void</strong> draw(<strong>const</strong> Star &amp;s){
+ <strong>double</strong> x0=s.x*scale+W*.<em>5</em>,y0=s.y*scale+H*.<em>5</em>;
+ <strong>double</strong> L=pow(<em>10.</em>,.<em>316</em>*(<em>14.25</em>-s.mag));
+ <strong>double</strong> p=log1p(L),sigma=.<em>96</em>+.<em>08</em>*p;
+ <strong>double</strong> radius=min(<em>950.</em>,ceil(<em>9</em>+<em>11</em>*sqrt(L)));
+ <strong>if</strong>(x0 &lt; -radius || y0 &lt; -radius || x0&gt;W+radius || y0&gt;H+radius)<strong>return</strong>;
+ <strong>RGB</strong> c=s.color,core=mix(c,{<em>1</em>,<em>1</em>,<em>1</em>},.<em>085</em>);
+ <strong>for</strong>(<strong>int</strong> j=max(<em>0</em>,<strong>int</strong>(y0-radius));j&lt;=min(H-<em>1</em>,<strong>int</strong>(y0+radius));j++)
+ <strong>for</strong>(<strong>int</strong> i=max(<em>0</em>,<strong>int</strong>(x0-radius));i&lt;=min(W-<em>1</em>,<strong>int</strong>(x0+radius));i++){
+  <strong>double</strong> dx=i+.<em>5</em>-x0,dy=j+.<em>5</em>-y0,u=dx*dx+dy*dy;
+  <strong>if</strong>(u&gt;radius*radius)continue;
+  <strong>double</strong> r=sqrt(u),v=u/(sigma*sigma);
+  <strong>double</strong> a=exp(-v*.<em>5</em>)+.<em>09</em>/sq(<em>1</em>+v*.<em>146</em>);
+  <strong>double</strong> halo=.<em>008</em>/(<em>1</em>+v*.<em>031</em>)*exp(-r/(<em>6</em>+<em>2.9</em>*p))+.<em>00018</em>/(<em>1</em>+u/<em>1100</em>)*exp(-r/(<em>9</em>+<em>10</em>*p));
+  <strong>double</strong> rings=.<em>055</em>*exp(-v*.<em>023</em>)*sq(cos(<em>1.29</em>*sqrt(v)+.<em>38</em>))/(<em>1</em>+v*.<em>33</em>);
+  a+=rings;
+  <strong>double</strong> taper=sq(sat(<em>4</em>*(<em>1</em>-r/radius)));
+  <strong>RGB</strong> value=(core*a+c*halo)*(L*taper);
+  <strong>if</strong>(L&gt;<em>20</em> &amp;&amp; r&gt;<em>2</em>){
+   <strong>double</strong> xx=dx*.<em>985585</em>+dy*.<em>169182</em>,yy=dy*.<em>985585</em>-dx*.<em>169182</em>;
+   <strong>double</strong> off=min(abs(xx),abs(.<em>5</em>*abs(xx)-.<em>8660254</em>*abs(yy)));
+   <strong>double</strong> w=.<em>79</em>+.<em>002</em>*r;
+   <strong>if</strong>(off&lt;<em>6</em>*w){
+    <strong>double</strong> amp=.<em>019</em>*L*taper*exp(-r/(<em>5</em>+.<em>64</em>*p*p))/(<em>1</em>+u/<em>430</em>);
+    <strong>double</strong> line=exp(-.<em>5</em>*sq(off/w))+.<em>1</em>*exp(-.<em>08</em>*sq(off/w));
+    <strong>auto</strong> ray=[&amp;](<strong>double</strong> period){<strong>return</strong> <strong>float</strong>(amp*line*(.<em>67</em>+.<em>23</em>*cos(r/period)+.<em>1</em>*cos(r*<em>2.73</em>/period)));};
+    value+=<strong>RGB</strong>{c.r*ray(<em>2.65</em>),c.g*ray(<em>2.04</em>),c.b*ray(<em>1.53</em>)};
+   }
+  }
+  pixels[j][i]+=value;
+ }
+}
+#ifndef PERSEUS_STUDY
+<strong>int</strong> main(){
+ <strong>auto</strong> list=catalog();
+ <strong>for</strong>(<strong>auto</strong> &amp;s:list)deposit(s);
+ <span class="comment">// Ancillary grayscale raster for the interactive density layer.</span>
+ ofstream density(&quot;density.pgm&quot;,ios::binary);
+ density&lt;&lt;&quot;P5\n900 <em>600</em>\n255\n&quot;;
+ <strong>for</strong>(<strong>int</strong> j=<em>0</em>;j&lt;<em>600</em>;j++)<strong>for</strong>(<strong>int</strong> i=<em>0</em>;i&lt;<em>900</em>;i++){
+  <strong>double</strong> val=sample(((i+.<em>5</em>)*<em>5</em>-W*.<em>5</em>)/scale,((j+.<em>5</em>)*<em>5</em>-H*.<em>5</em>)/scale,[](Field f){<strong>return</strong> f.bright;});
+  density.put(char(<strong>int</strong>(sat(val/<em>4.1</em>)*<em>255</em>+.<em>5</em>)));
+ }
+ ofstream table(&quot;sources.csv&quot;);
+ table&lt;&lt;&quot;ra_deg,dec_deg,x_pixel,y_pixel,T_color_K,J,Ks,quality,all_per_arcmin2,Jlt13.<em>5</em>_per_arcmin2\n&quot;&lt;&lt;fixed;
+ <strong>int</strong> count=<em>0</em>;
+ vector&lt;<strong>double</strong>&gt; Ts;
+ <strong>for</strong>(<strong>auto</strong> &amp;s:list){
+  draw(s);
+  <strong>if</strong>(abs(s.x*scale)&gt;=W*.<em>5</em>||abs(s.y*scale)&gt;=H*.<em>5</em>)continue;
+  count++;
+  Ts.push_back(s.T);
+  table&lt;&lt;setprecision(<em>6</em>)&lt;&lt;s.ra&lt;&lt;&#x27;,&#x27;&lt;&lt;s.dec&lt;&lt;&#x27;,&#x27;&lt;&lt;setprecision(<em>2</em>)&lt;&lt;s.x*scale+W*.<em>5</em>&lt;&lt;&#x27;,&#x27;&lt;&lt;s.y*scale+H*.<em>5</em>&lt;&lt;&#x27;,&#x27;&lt;&lt;round(s.T)&lt;&lt;&#x27;,&#x27;&lt;&lt;setprecision(<em>3</em>)&lt;&lt;s.J&lt;&lt;&#x27;,&#x27;&lt;&lt;s.K&lt;&lt;&#x27;,&#x27;&lt;&lt;s.qual&lt;&lt;&#x27;,&#x27;
+       &lt;&lt;sample(s.x,s.y,[](Field f){<strong>return</strong> f.all;})&lt;&lt;&#x27;,&#x27;&lt;&lt;sample(s.x,s.y,[](Field f){<strong>return</strong> f.bright;})&lt;&lt;&#x27;\n&#x27;;
+ }
+ sort(Ts.begin(),Ts.end());
+ cerr&lt;&lt;&quot;selected &quot;&lt;&lt;list.size()&lt;&lt;&quot; in frame &quot;&lt;&lt;count&lt;&lt;&quot; T <em>10</em>/<em>50</em>/<em>90</em>% &quot;;
+ <strong>for</strong>(<strong>int</strong> k:{<em>1</em>,<em>5</em>,<em>9</em>})cerr&lt;&lt;Ts[Ts.size()*k/<em>10</em>]&lt;&lt;&#x27; &#x27;;
+ cerr&lt;&lt;&quot;\n&quot;;
+ <strong>for</strong>(<strong>int</strong> sign:{-<em>1</em>,<em>1</em>}){
+  Field peak;<strong>int</strong> x=<em>0</em>,y=<em>0</em>;
+  <strong>for</strong>(<strong>int</strong> j=<em>220</em>;j&lt;<em>580</em>;j++)<strong>for</strong>(<strong>int</strong> i=<em>110</em>;i&lt;<em>690</em>;i++)<strong>if</strong>((i-<em>400</em>)*sign&gt;<em>0</em>&amp;&amp;field[j][i].bright&gt;peak.bright){peak=field[j][i];x=i;y=j;}
+  cerr&lt;&lt;&quot;bright peak &quot;&lt;&lt;(x-<em>400</em>)*.<em>1</em>&lt;&lt;&#x27; &#x27;&lt;&lt;(y-<em>400</em>)*.<em>1</em>&lt;&lt;&quot; bright &quot;&lt;&lt;peak.bright&lt;&lt;&quot; all &quot;&lt;&lt;peak.all&lt;&lt;&#x27;\n&#x27;;
+ }
+ ofstream out(&quot;DoubleCluster.ppm&quot;,ios::binary);
+ out&lt;&lt;&quot;P6\n&quot;&lt;&lt;W&lt;&lt;&quot; &quot;&lt;&lt;H&lt;&lt;&quot;\n255\n&quot;;
+ <strong>for</strong>(<strong>int</strong> j=<em>0</em>;j&lt;H;j++)<strong>for</strong>(<strong>int</strong> i=<em>0</em>;i&lt;W;i++){
+  <strong>RGB</strong> a=pixels[j][i]+sample((i+.<em>5</em>-W*.<em>5</em>)/scale,(j+.<em>5</em>-H*.<em>5</em>)/scale,background);
+  <span class="comment">// Subtle shared luminance grain, independent of point positions.</span>
+  unsigned h=unsigned(j*W+i)*<em>0</em>x9e3779b9u;
+  h^=h&gt;&gt;<em>16</em>;h*=<em>0</em>x85ebca6bu;h^=h&gt;&gt;<em>13</em>;
+  <strong>double</strong> grain=((h&amp;<em>255</em>)+<strong>int</strong>((h&gt;&gt;<em>8</em>)&amp;<em>255</em>)+<strong>int</strong>((h&gt;&gt;<em>16</em>)&amp;<em>255</em>)-<em>382.5</em>)*.<em>000036</em>;
+  <strong>for</strong>(<strong>double</strong> z:{a.r,a.g,a.b}){
+   <strong>double</strong> f=pow(z/(<em>1</em>+z),.<em>623</em>);
+   out.put(char(<strong>int</strong>(<em>255</em>*sat(f+grain)+.<em>5</em>)));
+  }
+ }
+}
+#endif
+</code></pre></details>
+</section>
+<section id="method" class="band"><small>04　/　FIELD NOTES</small><h2>観測データをたどる</h2>
+<div class="notes"><article>
+<h3>1　星の座標と明るさを取得</h3>
+<p>2026年12月13日、NASA/IPAC の <a href="https://irsa.ipac.caltech.edu/Missions/2mass.html">2MASS</a> から、赤経 35.0°、赤緯 +57.135° を中心とする半径 0.88° の円内を検索しました。受け取った CSV の各行には、一つの点源の位置、近赤外線の3つの等級と測定誤差、品質記号が並んでいます。</p>
+<details><summary>実際の検索式を表示</summary><pre tabindex="0">SELECT ra,dec,j_m,h_m,k_m,
+       j_cmsig,h_cmsig,k_cmsig,ph_qual,cc_flg
+FROM fp_psc
+WHERE CONTAINS(
+  POINT('ICRS',ra,dec),
+  CIRCLE('ICRS',35.0,57.135,0.88)
+)=1</pre>
+<p>IRSA TAP の同期検索で、言語は ADQL、出力は CSV に指定しました。</p><a href="https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&amp;LANG=ADQL&amp;FORMAT=csv&amp;QUERY=SELECT+ra%2Cdec%2Cj_m%2Ch_m%2Ck_m%2Cj_cmsig%2Ch_cmsig%2Ck_cmsig%2Cph_qual%2Ccc_flg+FROM+fp_psc+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C35.0%2C57.135%2C0.88%29%29%3D1">IRSA で同じ条件の CSV を取得する</a></details>
+<h3>2　使える点源を選び、画面に置く</h3>
+<p>3波長すべてに等級があり、<a href="https://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/sec2_2a.html">測光品質</a>が A〜E、混入フラグが 000 の点源を残しました。投影の中心を赤経 35.125°、赤緯 +57.140° に置き、北が右に19°傾くように空全体を回転しました。画面の外にある星も、光のにじみや密度の計算に使っています。</p>
+</article><article>
+<h3>3　明るさの比から色温度を求める</h3>
+<p><a href="https://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/faq.html">IRSA の換算表</a>を使い、等級を光の強さに換算しました。次に、温度を 1,000〜40,000 K の間で変えながら、3波長の強さの比に最もよく合う黒体の温度を探しました。誤差の小さい測定ほど重く扱います。</p>
+<h3>4　密集度を測り、光を描く</h3>
+<p>一つの星を中心に、近いほど大きく、遠いほど小さくなる重みを足し合わせました。重みの幅は標準偏差 1.22 分角です。J 等級が 13.5 未満の点源に絞ると、密度のピークは1平方分あたり左上が約 3.0 個、右下が約 4.0 個でした。</p>
+<p>最後に星の周囲のにじみと6方向の光条を計算し、明るい星と暗い星が一枚に収まるよう階調を圧縮しました。特定の望遠鏡の光学系を再現したものではありません。</p>
+</article></div>
+</section>
+<section id="downloads" class="band">
+<small>05　/　DOWNLOADS</small><h2>同じ星空を手元で描く</h2>
+<p>ZIP には描画用の C++、比較画像を作るプログラム、元の星表、計算結果、実行手順とライセンスが入っています。</p>
+<div class="group"><a class="btn" download="Perseus.zip" href="assets/Perseus.zip">コードと星表 ↓ ZIP</a><a class="btn" id="full" download="DoubleCluster.png" href="assets/DoubleCluster.png">原寸画像 ↓ PNG</a><a class="btn" id="repo" hidden href="#">GitHub で読む ↗</a></div>
+<details><summary>MIT License　© 2026 ryojihido</summary><p>自作コードと付属文書に適用します。2MASS の観測データは提供元の資料です。</p><pre class="legal">MIT License
+
+Copyright (c) 2026 ryojihido
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details>
+</section>
+<footer>企画　ryojihido　 ／　 星団の選定・描画・鑑賞文　Astra 6.3（AI）<br>
+<a href="https://irsa.ipac.caltech.edu/">NASA/IPAC Infrared Science Archive</a> · 2MASS All-Sky Point Source Catalog, Cutri et al. (2003) · <a href="https://doi.org/10.1086/498708">Skrutskie et al. (2006)</a><br>
+2MASS is a joint project of the University of Massachusetts and IPAC/Caltech, funded by NASA and NSF. IRSA is operated by Caltech with support from NASA.</footer>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/viewer.js"></script>
+</body>
+</html>
