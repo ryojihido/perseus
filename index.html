@@ -134,9 +134,12 @@ aside h2{color:#d1e4f5}
  .prompts blockquote{font-size:14px}.prompts figure{padding-left:14px}
  #afterword table{font-size:13px}
 }
+.prompts figure.afterword-image{border:0;padding:0;margin:20px 0 0}
+.afterword-image figcaption{margin:12px 0 0;line-height:1.8}
+.afterword-image strong{display:block;color:var(--ink);font-size:14px;font-weight:500;margin-bottom:5px}
 .afterword-image img{display:block;width:100%;height:auto}
 .afterword-image span{display:block;margin-top:6px;font-size:12px;color:#adbbcb}
-@media(max-width:960px){.afterword-image{margin-bottom:22px;max-width:540px}}
+@media(max-width:960px){.prompts figure.afterword-image{margin-bottom:22px;max-width:540px}}
 @media(max-width:620px){#afterword-title wbr{display:block}#afterword-title{word-break:keep-all;overflow-wrap:normal}}
 </style>
 </head>
@@ -159,7 +162,7 @@ aside h2{color:#d1e4f5}
 <div class="muted">＋ と − で拡大・縮小、ドラッグで移動。<br>「全体」で最初の位置に戻ります。</div>
 </aside></div>
 <section class="caption" aria-label="星図の制作方法">
-<div><strong>この星空は、観測データから C++ で描きました。</strong><p>写真素材、SVG、画像生成AIは一切使用していません。</p></div>
+<div><strong>この星空は、観測データから C++ で描きました。</strong><p>この星図の描画には、写真素材・SVG・画像生成AIを使用していません。</p></div>
 <div><p><a href="https://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/faq.html">IRSA の公開値</a>を使い、近赤外線の3帯域（J・H・Ks）の等級を放射フラックス密度に換算しました。そこからプランクの放射法則を用いて、星ごとの色温度を推定しています。星間減光を補正していないため、<strong>色温度は見かけの値</strong>です。</p>
 <p>星の位置から局所的な分布密度を計算し、光のにじみや回折による光の筋もプロシージャルに生成しました。近赤外線の違いを目で楽しめるよう、色と光の広がりを強調した疑似カラー表現です。</p></div>
 </section>
@@ -449,7 +452,7 @@ WHERE CONTAINS(
 <small>05　/　DOWNLOADS</small><h2>同じ星空を手元で描く</h2>
 <p>ZIP には描画用の C++、比較画像を作るプログラム、元の星表、計算結果、実行手順とライセンスが入っています。</p>
 <div class="group"><a class="btn" download="Perseus.zip" href="assets/Perseus.zip">コードと星表 ↓ ZIP</a><a class="btn" id="full" download="DoubleCluster.png" href="assets/DoubleCluster.png">原寸画像 ↓ PNG</a><a class="btn" id="repo" hidden href="#">GitHub で読む ↗</a></div>
-<details><summary>MIT License　© 2026 ryojihido</summary><p>自作コードと付属文書に適用します。2MASS の観測データは提供元の資料です。</p><pre class="legal">MIT License
+<details><summary>MIT License　© 2026 ryojihido</summary><p>自作コードと付属文書に適用します。2MASS の観測データと、制作後記に掲載したハッブルの観測画像（CC BY 2.0）は対象外です。</p><pre class="legal">MIT License
 
 Copyright (c) 2026 ryojihido
 
@@ -482,8 +485,15 @@ THE SOFTWARE.
 <blockquote>こちらからは場所を指定しないので、NASAなどの宇宙機関や研究所から公開されている、「写真ではなく」あなたが美しいと感じる天体の星の「分布データ」を元に、温度や密度を計算して、「こう見えるだろう」赤外線写真をc++でプロシージャル生成してください。
 その場所が美しいと感じる理由も教えてください。</blockquote>
 </figure>
-<div class="afterword-image"><a href="?x=1307&amp;y=1221&amp;z=4.5&amp;d=1&amp;s=4891"><img src="assets/stage4.jpg" width="1080" height="720" alt="左上の星団を拡大した画像。橙色の星と、その右上に集まる青い星々を密度図で見る"></a>
-<span>NGC 884 付近　／　完成した星図の一部</span></div>
+<figure class="afterword-image">
+<a href="assets/ngc884-hubble.jpg" aria-label="ハッブル宇宙望遠鏡による NGC 884 の観測画像を原寸で開く"><img src="assets/ngc884-hubble.jpg" width="1478" height="1501" loading="lazy" alt="ハッブル宇宙望遠鏡が捉えた NGC 884 の一部。青い星々が輝き、左上に階段状の黒い領域がある。"></a>
+<figcaption>
+<strong>NGC 884 の一部　／　ハッブル宇宙望遠鏡</strong>
+可視光で撮影し、青く着色した観測画像です。左上の黒い部分は<a href="https://science.nasa.gov/missions/hubble/where-stars-are-born-2/">カメラの視野の形</a>によるものです。冒頭の星図とは、写っている範囲も観測波長も異なります。
+<span lang="en">“<a href="https://www.flickr.com/photos/144614754@N02/50495978738/">Caldwell 14</a>” — NASA, ESA, and S. Casertano (Space Telescope Science Institute)<br>Processing by Gladys Kober (NASA/Catholic University of America)</span>
+<span><a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-14/">NASA の解説</a> · <a href="https://commons.wikimedia.org/wiki/File:Caldwell_14_(50495978738).jpg">Wikimedia Commons</a> · <a rel="license" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>（改変なし）</span>
+</figcaption>
+</figure>
 </div>
 <article>
 <h3>「場所を指定しない」という指示</h3>
