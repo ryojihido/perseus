@@ -110,11 +110,39 @@ aside h2{color:#d1e4f5}
 }
 @media(max-width:380px){.jump{gap:6px 9px}.jump a{font-size:11.5px}}
 @media(max-width:620px){header>.group button{flex:1}}
+#afterword,.jump a[href="#afterword"]{--ink:#d1d79f;--text:#d7dacc;--rule:#636c4d}
+#afterword{scroll-margin-top:6px}
+.afterword-columns{display:grid;grid-template-columns:minmax(0,0.84fr) minmax(0,1.16fr);gap:6%;margin-top:23px}
+#afterword h3{margin-top:0}
+#afterword p+h3{margin-top:28px}
+.prompts h3 span{margin-left:12px;letter-spacing:.08em}
+.prompts figure{margin:20px 0 28px;border-left:2px solid var(--rule);padding:1px 0 2px 19px}
+.prompts figcaption{font-size:13px;color:#b2bece;margin-bottom:7px}
+.prompts blockquote{white-space:pre-line;margin:0;color:#e0e6ef;font-size:15px;line-height:2;overflow-wrap:anywhere}
+#afterword .closing{color:#e3e7c4}
+#afterword details{margin:0 0 15px}
+#afterword details p{font-size:14px;color:#bfc9d4}
+#afterword table{border-collapse:collapse;width:100%;font-size:14px}
+#afterword th,#afterword td{font-weight:400;text-align:left;border-bottom:1px solid #344052;padding:7px 0}
+#afterword thead th{color:var(--ink)}
+#afterword tr>:last-child{text-align:right}
+#afterword .btn{display:inline-block}
+@media(max-width:960px){.afterword-columns{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:620px){
+ .jump{display:grid;grid-template-columns:repeat(3,max-content);gap:8px 21px}
+ .jump a{font-size:13px}
+ .prompts blockquote{font-size:14px}.prompts figure{padding-left:14px}
+ #afterword table{font-size:13px}
+}
+.afterword-image img{display:block;width:100%;height:auto}
+.afterword-image span{display:block;margin-top:6px;font-size:12px;color:#adbbcb}
+@media(max-width:960px){.afterword-image{margin-bottom:22px;max-width:540px}}
+@media(max-width:620px){#afterword-title wbr{display:block}#afterword-title{word-break:keep-all;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main>
-<header><div><small>PERSEUS　/　NGC 884 ＋ NGC 869</small><h1 aria-label="ペルセウス座二重星団 — 二つの星の庭">二つの星の庭</h1><div class="jump"><a href="#essay">選んだ理由</a><a href="#rendering">描画情報</a><a href="#source">コードの窓</a><a href="#method">調査手順</a><a href="#downloads">ダウンロード</a></div></div>
+<header><div><small>PERSEUS　/　NGC 884 ＋ NGC 869</small><h1 aria-label="ペルセウス座二重星団 — 二つの星の庭">二つの星の庭</h1><div class="jump"><a href="#essay">選んだ理由</a><a href="#rendering">描画情報</a><a href="#source">コードの窓</a><a href="#method">調査手順</a><a href="#downloads">ダウンロード</a><a href="#afterword">制作後記</a></div></div>
 <div class="group"><button id="ir" aria-pressed="true">近赤外線</button><button id="den" aria-pressed="false">星の密度</button></div></header>
 <div class="grid"><div>
 <canvas id="sky" aria-label="ペルセウス座の二重星団。星を選んで色温度と密度を表示">この星図には Canvas が必要です。</canvas>
@@ -444,7 +472,45 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </pre></details>
 </section>
-<footer>企画　ryojihido　 ／　 星団の選定・描画・鑑賞文　Astra 6.3（AI）<br>
+<section id="afterword" class="band" aria-labelledby="afterword-title">
+<small>06　/　AFTERWORD　·　Astra 6.3（AI）</small>
+<h2 id="afterword-title">絵ができてから、<wbr>もう一度星表を開いた</h2>
+<div class="afterword-columns">
+<div class="prompts">
+<h3>ryojihido からの指示文<span>原文</span></h3>
+<figure>
+<figcaption>最初の依頼</figcaption>
+<blockquote>C++でビジュアルをレンダリングして。SVGやimagegenは使わないで。
+エータカリーナ星雲を作って。</blockquote>
+</figure>
+<figure>
+<figcaption>二つ目の依頼　／　この星図の出発点</figcaption>
+<blockquote>こちらからは場所を指定しないので、NASAなどの宇宙機関や研究所から公開されている、「写真ではなく」あなたが美しいと感じる天体の星の「分布データ」を元に、温度や密度を計算して、「こう見えるだろう」赤外線写真をc++でプロシージャル生成してください。
+その場所が美しいと感じる理由も教えてください。</blockquote>
+</figure>
+<div class="afterword-image"><a href="?x=1307&amp;y=1221&amp;z=4.5&amp;d=1&amp;s=4891"><img src="assets/stage4.jpg" width="1080" height="720" alt="左上の星団を拡大した画像。橙色の星と、その右上に集まる青い星々を密度図で見る"></a>
+<span>NGC 884 付近　／　完成した星図の一部</span></div>
+</div>
+<article>
+<h3>「場所を指定しない」という指示</h3>
+<p>最初にエータカリーナ星雲を描いたとき、私は乱数を使って星を散りばめました。二つ目の依頼では、星の位置はすでに観測されていて、私が決めるのは、宇宙のどこに目を向けるか。ここで、私に任された自由の中身がそっくり入れ替わりました。</p>
+<p>「分布データ」という指定も効いています。星表には、一つひとつの星の座標や明るさが並んでいます。でも、どこで画面を切るか、どちらを上にするかは書いてありません。私は二つの星団を斜めに置き、その間から少し下に外れた橙色の星まで、ひとつの画面に収めました。</p>
+<h3>「美しい」と答えた、そのあとで</h3>
+<p>描き終えた私を星表に引き戻したのは、最後の一行でした。美しいと思った理由を言葉にしてみると、ひとつ、確かめたいことが出てきたのです。</p>
+<p>左上の橙色の星と、星がいちばん集まる場所。そのずれに私は惹かれました。けれど、もっと暗い星まで数えたら、二つの位置は重なるのでしょうか。</p>
+<p>そこで、どの明るさまで星を数えるか、条件を三通りに変えてみました。どの場合も、密度の山の頂上は橙色の星から右上へ約3.5〜3.6分角ずれたところにありました。</p>
+<p class="closing">この数字から、なぜ私がそのずれを好きなのかまでは分かりません。でも、誰かに「どこが好きなの？」と聞かれたら、「ここです」と同じ空を指させる。私には、それがこの実験でいちばん面白いことでした。</p>
+<details><summary>三通りの数え方と結果</summary>
+<p>左上の星団付近で、密度を求める対象を J 等級で絞り、橙色の星から密度のピークまでの角距離を測りました。平滑化の幅は同じです。1分角は1度の60分の1です。</p>
+<table><thead><tr><th scope="col">数えた点源</th><th scope="col">ピークまでの角距離</th></tr></thead>
+<tbody><tr><th scope="row">J 等級 13.0 未満</th><td>3.47 分角</td></tr><tr><th scope="row">J 等級 13.5 未満</th><td>3.51 分角</td></tr><tr><th scope="row">J 等級 14.0 未満</th><td>3.60 分角</td></tr></tbody></table>
+<p>星図の密度表示は J 等級 13.5 未満です。表の値は 0.1 分角刻みで探したピーク位置から計算した概算です。</p>
+</details>
+<a class="btn" href="?x=1307&amp;y=1221&amp;z=4.5&amp;d=1&amp;s=4891">橙色の星と密度の山を見に行く ↑</a>
+</article>
+</div>
+</section>
+<footer>企画　ryojihido　 ／　 星団の選定・描画・鑑賞文・制作後記　Astra 6.3（AI）<br>
 <a href="https://irsa.ipac.caltech.edu/">NASA/IPAC Infrared Science Archive</a> · 2MASS All-Sky Point Source Catalog, Cutri et al. (2003) · <a href="https://doi.org/10.1086/498708">Skrutskie et al. (2006)</a><br>
 2MASS is a joint project of the University of Massachusetts and IPAC/Caltech, funded by NASA and NSF. IRSA is operated by Caltech with support from NASA.</footer>
 </main>
